@@ -1,7 +1,22 @@
-# AI Phone Receptionist MVP Specification
+# next-gen-phone-ai-dialogue — AI電話受付
 
 既存の電話番号にかかってくる電話を、AIが自然会話で受付するMVPです。
-従来の「1を押してください」型IVRではなく、利用者が普通に話すだけで、予約、FAQ回答、担当者転送、折り返し依頼を処理できる状態を目指します。
+従来の「1を押してください」型IVRではなく、利用者が普通に話すだけで、予約、FAQ回答、担当者転送、折り返し依頼を処理できます。
+
+**技術スタック**: Node.js / Cloud Run / Firestore / Google Calendar / Dialogflow CX / Gemini Live API / Twilio Media Streams
+
+**対話層は2系統**（どちらも同じ業務ロジックにつながります）
+
+- **Gemini Live経路**: Twilio Media Streams → 音声ブリッジ → Gemini Live API → 業務ロジック。照会系（空き確認・店舗情報）は会話を止めずに裏で実行し、約束系（予約確定・折り返し）は保存確認まで待つ設計。設計書は [docs/gemini-live-design.md](docs/gemini-live-design.md)
+- **Dialogflow CX経路**: 電話接続なしでも回せる無料最小構成。Webhook経由で同じ予約・FAQ・転送処理を呼ぶ
+
+**状態**: 業務ロジックと対話層はローカル実装・lint確認済み。実電話接続とデプロイはこれから。
+
+---
+
+以下はMVP仕様の詳細です。
+
+# AI Phone Receptionist MVP Specification
 
 ## 1. Product Summary
 

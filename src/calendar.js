@@ -70,7 +70,7 @@ function addMinutes(dateTimeValue, minutes) {
 
 export async function checkCalendarAvailability({ date, time, durationMinutes = 60, timezone = DEFAULT_TIMEZONE }) {
   if (!config.googleCalendarId) {
-    return { available: true, reason: "calendar_not_configured" };
+    return { available: false, reason: "calendar_not_configured" };
   }
 
   try {
@@ -89,14 +89,19 @@ export async function checkCalendarAvailability({ date, time, durationMinutes = 
       }
     });
 
-    const busy = response.data.calendars?.[config.googleCalendarId]?.busy ?? [];
+    const calendarResult = response.data.calendars?.[config.googleCalendarId];
+    if (!calendarResult || calendarResult.errors?.length || !Array.isArray(calendarResult.busy)) {
+      return { available: false, reason: "calendar_check_failed" };
+    }
+    const busy = calendarResult.busy;
     return {
       available: busy.length === 0,
+      ...(busy.length > 0 ? { reason: "busy" } : {}),
       busy
     };
   } catch (error) {
     return {
-      available: true,
+      available: false,
       reason: "calendar_check_failed",
       errorMessage: error.message
     };

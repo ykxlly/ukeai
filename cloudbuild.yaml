@@ -32,6 +32,12 @@ steps:
       - next-gen-phone-ai-dialogue@$PROJECT_ID.iam.gserviceaccount.com
       - --set-env-vars
       - NODE_ENV=production,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,FIRESTORE_DATABASE_ID=appdb,DIALOGFLOW_PROJECT_ID=$PROJECT_ID,DIALOGFLOW_LOCATION=us-central1,DIALOGFLOW_LANGUAGE_CODE=ja,ADMIN_USERNAME=admin
+      # Secret Manager に以下のシークレットとバージョンを事前作成する。
+      # Cloud Run の実行サービスアカウントに各シークレットのアクセス権も必要。
+      # --set-secrets は既存のシークレット環境変数設定を置き換えるため、
+      # 他のシークレットを使う場合はここに全て含めること。
+      - --set-secrets
+      - ADMIN_PASSWORD=admin-password:latest,DIALOGFLOW_WEBHOOK_SECRET=dialogflow-webhook-secret:latest,GOOGLE_CALENDAR_ID=google-calendar-id:latest
 
 images:
   - asia-northeast1-docker.pkg.dev/$PROJECT_ID/ai-phone-receptionist/app:$BUILD_ID

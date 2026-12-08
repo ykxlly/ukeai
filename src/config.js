@@ -27,6 +27,10 @@ export const config = {
     transferNumber: process.env.TELNYX_TRANSFER_NUMBER ?? "",
     publicKey: process.env.TELNYX_PUBLIC_KEY ?? ""
   },
+  gemini: {
+    apiKey: process.env.GEMINI_API_KEY ?? "",
+    model: process.env.GEMINI_LIVE_MODEL ?? "gemini-3.8-live"
+  },
   admin: {
     username: process.env.ADMIN_USERNAME ?? "admin",
     password: process.env.ADMIN_PASSWORD ?? ""
@@ -38,6 +42,8 @@ export function getMissingRequiredConfig() {
 
   if (!config.googleCloudProject) missing.push("GOOGLE_CLOUD_PROJECT");
   if (!config.admin.password) missing.push("ADMIN_PASSWORD");
+  if (!config.dialogflow.webhookSecret) missing.push("DIALOGFLOW_WEBHOOK_SECRET");
+  if (!config.googleCalendarId) missing.push("GOOGLE_CALENDAR_ID");
 
   return missing;
 }
