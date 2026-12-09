@@ -6,6 +6,7 @@ import { config, getMissingRequiredConfig } from "./config.js";
 import { handleTwilioStream } from "./live/twilio-bridge.js";
 import { adminRouter } from "./routes/admin.js";
 import { dialogflowRouter } from "./routes/dialogflow.js";
+import { outboundRouter } from "./routes/outbound.js";
 import { voiceRouter } from "./routes/voice.js";
 
 const missingConfig = getMissingRequiredConfig();
@@ -42,6 +43,7 @@ app.get("/healthz", (_req, res) => {
 app.use("/admin", adminRouter);
 app.use("/webhook/dialogflow", dialogflowRouter);
 app.use("/voice", voiceRouter);
+app.use("/outbound", outboundRouter);
 
 app.use((req, res) => {
   res.status(404).json({

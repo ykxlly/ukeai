@@ -7,6 +7,8 @@ import { GeminiLiveSession } from "./gemini-client.js";
 import { buildSystemInstruction } from "./prompt.js";
 import { executeFunctionCall } from "./tools.js";
 import { getBusiness } from "../firestore.js";
+import { transferCall } from "./transfer.js";
+import { config } from "../config.js";
 
 export async function handleTwilioStream(ws) {
   let streamSid = null;
@@ -34,6 +36,27 @@ export async function handleTwilioStream(ws) {
       ws.send(JSON.stringify({ event: "clear", streamSid }));
     },
     onToolCall: async (call) => {
+      if (call.name === "transfer_to_human") {
+        const transferNumber = business?.transferPhone || config.twilio.transferNumber;
+        try {
+          await transferCall({ callSid, transferNumber });
+          session.sendToolResponse({
+            id: call.id,
+            name: call.name,
+            response: { transferred: true }
+          });
+        } catch (error) {
+          console.error("Transfer failed", error);
+          session.sendToolResponse({
+            id: call.id,
+            name: call.name,
+            response: {
+              error: "転送できませんでした。名前と電話番号を聞き取り、折り返し依頼を保存してください。"
+            }
+          });
+        }
+        return;
+      }
       const { response, scheduling } = await executeFunctionCall({
         name: call.name,
         args: call.args ?? {},

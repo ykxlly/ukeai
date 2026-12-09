@@ -76,6 +76,18 @@ export const functionDeclarations = [
     }
   },
   {
+    name: "transfer_to_human",
+    description:
+      "担当者（人間）へ通話を転送する。発信者が人間との通話を求めた場合、怒っている場合、クレームや緊急の用件の場合に即座に呼ぶ。説得や引き止めをしない。",
+    parameters: {
+      type: "OBJECT",
+      properties: {
+        reason: { type: "STRING", description: "転送理由。例: 人間希望、クレーム、緊急" }
+      },
+      required: ["reason"]
+    }
+  },
+  {
     name: "save_call_summary",
     description: "通話の要約を保存する。通話終了時に呼ぶ。発信者へは伝えない。",
     behavior: "NON_BLOCKING",

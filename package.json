@@ -6,14 +6,15 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "lint": "node --check src/server.js && node --check src/config.js && node --check src/firestore.js && node --check src/calendar.js && node --check src/routes/admin.js && node --check src/routes/dialogflow.js && node --check src/routes/voice.js && node --check src/live/audio.js && node --check src/live/functions.js && node --check src/live/prompt.js && node --check src/live/tools.js && node --check src/live/gemini-client.js && node --check src/live/twilio-bridge.js && node --check scripts/seed-firestore.js && node --check scripts/setup-dialogflow-cx.js && node --check scripts/setup-dialogflow-cx-flow.js && node --check scripts/connect-default-flow.js && node --check scripts/verify-phase8.js && node --check scripts/verify-cx-form.js && node --check scripts/verify-mvp.js",
+    "lint": "node --check src/server.js && node --check src/config.js && node --check src/firestore.js && node --check src/calendar.js && node --check src/routes/admin.js && node --check src/routes/dialogflow.js && node --check src/routes/voice.js && node --check src/live/audio.js && node --check src/live/functions.js && node --check src/live/prompt.js && node --check src/live/tools.js && node --check src/live/gemini-client.js && node --check src/live/twilio-bridge.js && node --check scripts/seed-firestore.js && node --check scripts/setup-dialogflow-cx.js && node --check scripts/setup-dialogflow-cx-flow.js && node --check scripts/connect-default-flow.js && node --check scripts/verify-phase8.js && node --check scripts/verify-cx-form.js && node --check scripts/verify-mvp.js && node --check src/routes/outbound.js && node --check src/outbound/pathway.js && node --check src/outbound/campaign.js && node --check src/outbound/store.js && node --check src/outbound/service.js",
     "seed": "node scripts/seed-firestore.js",
     "setup:cx": "node scripts/setup-dialogflow-cx.js",
     "setup:cx:flow": "node scripts/setup-dialogflow-cx-flow.js",
     "setup:cx:default": "node scripts/connect-default-flow.js",
     "verify:phase8": "node scripts/verify-phase8.js",
     "verify:cx:form": "node scripts/verify-cx-form.js",
-    "verify:mvp": "node scripts/verify-mvp.js"
+    "verify:mvp": "node scripts/verify-mvp.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@google-cloud/firestore": "^7.11.0",
