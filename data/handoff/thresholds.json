@@ -1,0 +1,493 @@
+{
+ "threshold": 0.65,
+ "strongThreshold": 1.01,
+ "confirmTurns": 2,
+ "callLevelCrossValidation": {
+  "threshold": 0.65,
+  "strongThreshold": 1.01,
+  "confirmTurns": 2,
+  "callRecallPct": 66.8,
+  "callFalseEscalationPct": 10
+ },
+ "callLevelCandidates": [
+  {
+   "threshold": 0.5,
+   "strongThreshold": 0.5,
+   "confirmTurns": 1,
+   "callRecallPct": 96.8,
+   "callFalseEscalationPct": 72.5
+  },
+  {
+   "threshold": 0.5,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 96.8,
+   "callFalseEscalationPct": 72.5
+  },
+  {
+   "threshold": 0.5,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 96.8,
+   "callFalseEscalationPct": 72.5
+  },
+  {
+   "threshold": 0.5,
+   "strongThreshold": 0.5,
+   "confirmTurns": 2,
+   "callRecallPct": 96.8,
+   "callFalseEscalationPct": 72.5
+  },
+  {
+   "threshold": 0.5,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 79.6,
+   "callFalseEscalationPct": 27.5
+  },
+  {
+   "threshold": 0.5,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 73.2,
+   "callFalseEscalationPct": 16.3
+  },
+  {
+   "threshold": 0.55,
+   "strongThreshold": 0.55,
+   "confirmTurns": 1,
+   "callRecallPct": 95.6,
+   "callFalseEscalationPct": 68.8
+  },
+  {
+   "threshold": 0.55,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 95.6,
+   "callFalseEscalationPct": 68.8
+  },
+  {
+   "threshold": 0.55,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 95.6,
+   "callFalseEscalationPct": 68.8
+  },
+  {
+   "threshold": 0.55,
+   "strongThreshold": 0.55,
+   "confirmTurns": 2,
+   "callRecallPct": 95.6,
+   "callFalseEscalationPct": 68.8
+  },
+  {
+   "threshold": 0.55,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 78.4,
+   "callFalseEscalationPct": 25
+  },
+  {
+   "threshold": 0.55,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 70.8,
+   "callFalseEscalationPct": 12.5
+  },
+  {
+   "threshold": 0.6,
+   "strongThreshold": 0.6,
+   "confirmTurns": 1,
+   "callRecallPct": 94.4,
+   "callFalseEscalationPct": 66.3
+  },
+  {
+   "threshold": 0.6,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 94.4,
+   "callFalseEscalationPct": 66.3
+  },
+  {
+   "threshold": 0.6,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 94.4,
+   "callFalseEscalationPct": 66.3
+  },
+  {
+   "threshold": 0.6,
+   "strongThreshold": 0.6,
+   "confirmTurns": 2,
+   "callRecallPct": 94.4,
+   "callFalseEscalationPct": 66.3
+  },
+  {
+   "threshold": 0.6,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 78,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.6,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 68.8,
+   "callFalseEscalationPct": 11.3
+  },
+  {
+   "threshold": 0.65,
+   "strongThreshold": 0.65,
+   "confirmTurns": 1,
+   "callRecallPct": 92.8,
+   "callFalseEscalationPct": 58.8
+  },
+  {
+   "threshold": 0.65,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 92.8,
+   "callFalseEscalationPct": 58.8
+  },
+  {
+   "threshold": 0.65,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 92.8,
+   "callFalseEscalationPct": 58.8
+  },
+  {
+   "threshold": 0.65,
+   "strongThreshold": 0.65,
+   "confirmTurns": 2,
+   "callRecallPct": 92.8,
+   "callFalseEscalationPct": 58.8
+  },
+  {
+   "threshold": 0.65,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 76.8,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.65,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 66.8,
+   "callFalseEscalationPct": 10
+  },
+  {
+   "threshold": 0.7,
+   "strongThreshold": 0.7,
+   "confirmTurns": 1,
+   "callRecallPct": 90.8,
+   "callFalseEscalationPct": 55
+  },
+  {
+   "threshold": 0.7,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 90.8,
+   "callFalseEscalationPct": 55
+  },
+  {
+   "threshold": 0.7,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 90.8,
+   "callFalseEscalationPct": 55
+  },
+  {
+   "threshold": 0.7,
+   "strongThreshold": 0.7,
+   "confirmTurns": 2,
+   "callRecallPct": 90.8,
+   "callFalseEscalationPct": 55
+  },
+  {
+   "threshold": 0.7,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 75.6,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.7,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 64.8,
+   "callFalseEscalationPct": 8.8
+  },
+  {
+   "threshold": 0.75,
+   "strongThreshold": 0.75,
+   "confirmTurns": 1,
+   "callRecallPct": 89.2,
+   "callFalseEscalationPct": 52.5
+  },
+  {
+   "threshold": 0.75,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 89.2,
+   "callFalseEscalationPct": 52.5
+  },
+  {
+   "threshold": 0.75,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 89.2,
+   "callFalseEscalationPct": 52.5
+  },
+  {
+   "threshold": 0.75,
+   "strongThreshold": 0.75,
+   "confirmTurns": 2,
+   "callRecallPct": 89.2,
+   "callFalseEscalationPct": 52.5
+  },
+  {
+   "threshold": 0.75,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 74.4,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.75,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 62.4,
+   "callFalseEscalationPct": 8.8
+  },
+  {
+   "threshold": 0.8,
+   "strongThreshold": 0.8,
+   "confirmTurns": 1,
+   "callRecallPct": 86,
+   "callFalseEscalationPct": 43.8
+  },
+  {
+   "threshold": 0.8,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 86,
+   "callFalseEscalationPct": 43.8
+  },
+  {
+   "threshold": 0.8,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 86,
+   "callFalseEscalationPct": 43.8
+  },
+  {
+   "threshold": 0.8,
+   "strongThreshold": 0.8,
+   "confirmTurns": 2,
+   "callRecallPct": 86,
+   "callFalseEscalationPct": 43.8
+  },
+  {
+   "threshold": 0.8,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 73.6,
+   "callFalseEscalationPct": 22.5
+  },
+  {
+   "threshold": 0.8,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 60,
+   "callFalseEscalationPct": 5
+  },
+  {
+   "threshold": 0.85,
+   "strongThreshold": 0.85,
+   "confirmTurns": 1,
+   "callRecallPct": 84.4,
+   "callFalseEscalationPct": 32.5
+  },
+  {
+   "threshold": 0.85,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 84.4,
+   "callFalseEscalationPct": 32.5
+  },
+  {
+   "threshold": 0.85,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 84.4,
+   "callFalseEscalationPct": 32.5
+  },
+  {
+   "threshold": 0.85,
+   "strongThreshold": 0.85,
+   "confirmTurns": 2,
+   "callRecallPct": 84.4,
+   "callFalseEscalationPct": 32.5
+  },
+  {
+   "threshold": 0.85,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 73.6,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.85,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 58,
+   "callFalseEscalationPct": 3.8
+  },
+  {
+   "threshold": 0.9,
+   "strongThreshold": 0.9,
+   "confirmTurns": 1,
+   "callRecallPct": 79.6,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.9,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 79.6,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.9,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 79.6,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.9,
+   "strongThreshold": 0.9,
+   "confirmTurns": 2,
+   "callRecallPct": 79.6,
+   "callFalseEscalationPct": 23.8
+  },
+  {
+   "threshold": 0.9,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 72.4,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.9,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 52.8,
+   "callFalseEscalationPct": 2.5
+  },
+  {
+   "threshold": 0.95,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 72,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.95,
+   "strongThreshold": 0.95,
+   "confirmTurns": 1,
+   "callRecallPct": 72,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.95,
+   "strongThreshold": 1.01,
+   "confirmTurns": 1,
+   "callRecallPct": 72,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.95,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 72,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.95,
+   "strongThreshold": 0.95,
+   "confirmTurns": 2,
+   "callRecallPct": 72,
+   "callFalseEscalationPct": 21.3
+  },
+  {
+   "threshold": 0.95,
+   "strongThreshold": 1.01,
+   "confirmTurns": 2,
+   "callRecallPct": 47.2,
+   "callFalseEscalationPct": 2.5
+  }
+ ],
+ "chosenBy": "5-fold cross-validation on data/handoff/train.txt only; data/handoff/test.txt is never read here",
+ "maxFalseEscalationRate": 0.1,
+ "utteranceCurve": [
+  {
+   "threshold": 0.5,
+   "recallPct": 84,
+   "falseEscalationPct": 25.3
+  },
+  {
+   "threshold": 0.55,
+   "recallPct": 82.4,
+   "falseEscalationPct": 23.2
+  },
+  {
+   "threshold": 0.6,
+   "recallPct": 81.2,
+   "falseEscalationPct": 21.1
+  },
+  {
+   "threshold": 0.65,
+   "recallPct": 78.4,
+   "falseEscalationPct": 16.8
+  },
+  {
+   "threshold": 0.7,
+   "recallPct": 75.6,
+   "falseEscalationPct": 15.8
+  },
+  {
+   "threshold": 0.75,
+   "recallPct": 72.4,
+   "falseEscalationPct": 13.7
+  },
+  {
+   "threshold": 0.8,
+   "recallPct": 69.2,
+   "falseEscalationPct": 11.1
+  },
+  {
+   "threshold": 0.85,
+   "recallPct": 65.6,
+   "falseEscalationPct": 8.4
+  },
+  {
+   "threshold": 0.9,
+   "recallPct": 60,
+   "falseEscalationPct": 6.8
+  },
+  {
+   "threshold": 0.95,
+   "recallPct": 49.6,
+   "falseEscalationPct": 4.7
+  }
+ ],
+ "crossValidation": {
+  "threshold": 0.85,
+  "recallPct": 65.6,
+  "falseEscalationPct": 8.4
+ }
+}

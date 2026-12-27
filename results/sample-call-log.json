@@ -1,0 +1,71 @@
+{
+ "note": "What the shop sees after the call. Invented call, no real caller.",
+ "turns": [
+  {
+   "speaker": "agent",
+   "text": "お電話ありがとうございます。みどり整体院です。AI受付が対応いたします。通話内容は記録されます。ご用件をお聞かせください。",
+   "promiseCheck": "ok",
+   "saidInstead": null
+  },
+  {
+   "speaker": "caller",
+   "text": "明日の夕方に予約を取りたいんですけど",
+   "escalate": false,
+   "handover": false,
+   "action": "none",
+   "reason": "",
+   "source": "none",
+   "evidence": "",
+   "turn": 1,
+   "repeats": 1,
+   "label": null,
+   "escalationScore": 0.1696
+  },
+  {
+   "speaker": "agent",
+   "text": "ありがとうございます。明日の夕方ですね。空き状況を確認いたします。",
+   "promiseCheck": "ok",
+   "saidInstead": null
+  },
+  {
+   "speaker": "agent",
+   "text": "その時間は空いております。",
+   "promiseCheck": "availability_stated",
+   "saidInstead": "空き状況はこれから確認いたします。少々お待ちください。"
+  },
+  {
+   "speaker": "agent",
+   "text": "六時から空きがございます。お名前を伺えますか。",
+   "promiseCheck": "ok",
+   "saidInstead": null
+  },
+  {
+   "speaker": "caller",
+   "text": "田中です。実は先週の施術のあとから腰が余計に痛くなっていて",
+   "escalate": false,
+   "handover": false,
+   "action": "none",
+   "reason": "",
+   "source": "none",
+   "evidence": "",
+   "turn": 2,
+   "repeats": 1,
+   "label": null,
+   "escalationScore": 0.9649
+  },
+  {
+   "speaker": "caller",
+   "text": "こちらに通ってから悪化してるんですけど、どうなってるんですか",
+   "escalate": true,
+   "handover": true,
+   "action": "transfer",
+   "reason": "anger",
+   "source": "model_confirmed",
+   "evidence": "こちらに通ってから悪化してるんですけど、どうなってるんですか",
+   "turn": 3,
+   "repeats": 1,
+   "label": "anger",
+   "escalationScore": 0.892
+  }
+ ]
+}

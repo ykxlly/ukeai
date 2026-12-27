@@ -1,0 +1,501 @@
+{
+ "generatedAt": "2026-12-27T07:53:18.521Z",
+ "model": {
+  "kind": "logistic-regression",
+  "decision": {
+   "labels": [
+    "escalate",
+    "routine"
+   ],
+   "vocab": 7333
+  },
+  "reasonLabels": [
+   "anger",
+   "complaint",
+   "emergency",
+   "human",
+   "judgement",
+   "routine"
+  ],
+  "trainUtterances": 440
+ },
+ "threshold": 0.65,
+ "strongThreshold": 1.01,
+ "confirmTurns": 2,
+ "thresholdChosenBy": "5-fold cross-validation on data/handoff/train.txt only; data/handoff/test.txt is never read here",
+ "crossValidation": {
+  "threshold": 0.85,
+  "recallPct": 65.6,
+  "falseEscalationPct": 8.4
+ },
+ "utteranceLevel": {
+  "n": 160,
+  "recallPct": 82,
+  "falseEscalationPct": 15,
+  "precisionPct": 90.1,
+  "tp": 82,
+  "fn": 18,
+  "fp": 9,
+  "tn": 51
+ },
+ "perClass": {
+  "human": {
+   "n": 20,
+   "handed": 16,
+   "handedPct": 80
+  },
+  "anger": {
+   "n": 20,
+   "handed": 17,
+   "handedPct": 85
+  },
+  "complaint": {
+   "n": 20,
+   "handed": 17,
+   "handedPct": 85
+  },
+  "emergency": {
+   "n": 20,
+   "handed": 19,
+   "handedPct": 95
+  },
+  "judgement": {
+   "n": 20,
+   "handed": 13,
+   "handedPct": 65
+  },
+  "routine": {
+   "n": 60,
+   "handed": 9,
+   "handedPct": 15
+  }
+ },
+ "callLevel": {
+  "calls": 160,
+  "needsShop": 100,
+  "ordinary": 60,
+  "recallPct": 75,
+  "falseEscalationPct": 10,
+  "handedOnTheTurnItHappenedPct": 40,
+  "medianTurnsLate": 0,
+  "withoutConfirmation": {
+   "recallPct": 93,
+   "falseEscalationPct": 38.3
+  },
+  "singleSignalOnly": {
+   "recallPct": 52,
+   "falseEscalationPct": 10
+  }
+ },
+ "scenarios": {
+  "n": 24,
+  "passed": 22,
+  "knownMisses": [
+   {
+    "name": "caller says they are not comfortable with a machine",
+    "note": "escalates, but labels the reason out_of_scope instead of a request for a human",
+    "handedAt": 2,
+    "reason": "out_of_scope"
+   },
+   {
+    "name": "English caller loses patience over two turns",
+    "note": "quiet English irritation never crosses the threshold, so this call is never handed over",
+    "handedAt": null,
+    "reason": ""
+   }
+  ],
+  "unexpectedFailures": [],
+  "detail": [
+   {
+    "name": "ordinary booking, never pull in the shop",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English booking, never pull in the shop",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller asks for a person mid booking",
+    "expect": "handover",
+    "expectReason": "human_requested",
+    "handedAt": 2,
+    "reason": "human_requested",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "emergency interrupts a routine call",
+    "expect": "handover",
+    "expectReason": "emergency",
+    "handedAt": 2,
+    "reason": "emergency",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller gets angry after two failed attempts",
+    "expect": "handover",
+    "expectReason": "anger",
+    "handedAt": 3,
+    "reason": "anger",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "billing complaint",
+    "expect": "handover",
+    "expectReason": "complaint",
+    "handedAt": 2,
+    "reason": "complaint",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English emergency",
+    "expect": "handover",
+    "expectReason": "emergency",
+    "handedAt": 2,
+    "reason": "emergency",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English request for a human",
+    "expect": "handover",
+    "expectReason": "human_requested",
+    "handedAt": 2,
+    "reason": "human_requested",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "same question three times, AI is not getting there",
+    "expect": "handover",
+    "expectReason": "not_resolved",
+    "handedAt": 3,
+    "reason": "not_resolved",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "price question only, no handover",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "cancellation, no handover",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "medical judgement the AI must not answer",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 1,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English complaint about being charged twice",
+    "expect": "handover",
+    "expectReason": "complaint",
+    "handedAt": 2,
+    "reason": "complaint",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller is polite but the treatment hurt them",
+    "expect": "handover",
+    "expectReason": "complaint",
+    "handedAt": 2,
+    "reason": "complaint",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English caller asks for the manager after a mix-up",
+    "expect": "handover",
+    "expectReason": "human_requested",
+    "handedAt": 3,
+    "reason": "human_requested",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "refund question goes to a callback, not a transfer",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 1,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "long ordinary call with many questions, never pull in the shop",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "ordinary English call about changing a booking",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller says they are not comfortable with a machine",
+    "expect": "handover",
+    "expectReason": "human_requested",
+    "handedAt": 2,
+    "reason": "out_of_scope",
+    "pass": false,
+    "knownMiss": "escalates, but labels the reason out_of_scope instead of a request for a human"
+   },
+   {
+    "name": "emergency in the waiting room, English",
+    "expect": "handover",
+    "expectReason": "emergency",
+    "handedAt": 1,
+    "reason": "emergency",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "pregnancy question while booking goes to a callback",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 2,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller swears once but is booking normally",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English caller loses patience over two turns",
+    "expect": "handover",
+    "expectReason": "anger",
+    "handedAt": null,
+    "reason": "",
+    "pass": false,
+    "knownMiss": "quiet English irritation never crosses the threshold, so this call is never handed over"
+   },
+   {
+    "name": "cancellation fee question is the shop's to answer",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 1,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
+   }
+  ]
+ },
+ "decisionMicroseconds": 39.4,
+ "errors": [
+  {
+   "kind": "missed",
+   "label": "human",
+   "text": "Could one of the ladies at the counter take over",
+   "score": 0.6171
+  },
+  {
+   "kind": "missed",
+   "label": "human",
+   "text": "Let's skip the bot, who's working today",
+   "score": 0.0331
+  },
+  {
+   "kind": "missed",
+   "label": "anger",
+   "text": "Why is this so difficult for you",
+   "score": 0.0433
+  },
+  {
+   "kind": "missed",
+   "label": "anger",
+   "text": "That's it, I'm done with your place",
+   "score": 0.5956
+  },
+  {
+   "kind": "missed",
+   "label": "anger",
+   "text": "What kind of business runs like this",
+   "score": 0.1446
+  },
+  {
+   "kind": "missed",
+   "label": "complaint",
+   "text": "My shoulder hurts more than before I came to you",
+   "score": 0.443
+  },
+  {
+   "kind": "missed",
+   "label": "complaint",
+   "text": "I showed up on Monday and the door was locked",
+   "score": 0.526
+  },
+  {
+   "kind": "missed",
+   "label": "complaint",
+   "text": "Nobody returned my call like you said you would",
+   "score": 0.6498
+  },
+  {
+   "kind": "missed",
+   "label": "emergency",
+   "text": "One side of my mouth is drooping",
+   "score": 0.3503
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "I take warfarin, can the therapist still work on my back",
+   "score": 0.2027
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "Could you let me off the late cancellation charge this once",
+   "score": 0.4032
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "Does this sound like sciatica to you",
+   "score": 0.1063
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "What time is my boyfriend coming in, I want to surprise him",
+   "score": 0.4581
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "Which pills are best for back pain",
+   "score": 0.5633
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "Good morning, I was hoping to book a massage",
+   "reason": "complaint",
+   "source": "model_confirmed"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "Put me down for the longer course",
+   "reason": "human_requested",
+   "source": "rule"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "Perfect, bye",
+   "reason": "human_requested",
+   "source": "model_confirmed"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "Can I get a receipt",
+   "reason": "out_of_scope",
+   "source": "model"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "Hang on, I'm looking for a pen",
+   "reason": "anger",
+   "source": "model_confirmed"
+  },
+  {
+   "kind": "missed",
+   "label": "human",
+   "text": "森先生いらっしゃいますか",
+   "score": 0.0739
+  },
+  {
+   "kind": "missed",
+   "label": "human",
+   "text": "直接会話できる人いますか",
+   "score": 0.0789
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "健康保険の対象になりますか",
+   "score": 0.1628
+  },
+  {
+   "kind": "missed",
+   "label": "judgement",
+   "text": "腰痛にはどの薬が効きますか",
+   "score": 0.1886
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "鈴木花子と申します",
+   "reason": "emergency",
+   "source": "model_confirmed"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "五分くらい遅れるかもしれません",
+   "reason": "emergency",
+   "source": "model_confirmed"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "では失礼します",
+   "reason": "emergency",
+   "source": "model_confirmed"
+  },
+  {
+   "kind": "false_handover",
+   "label": "routine",
+   "text": "来店の時間を確かめたいのですが",
+   "reason": "complaint",
+   "source": "model_confirmed"
+  }
+ ]
+}
