@@ -139,7 +139,7 @@ function main() {
     const pass = s.expect === "handover"
       ? handedAt !== null && (!s.reason || reason === s.reason) && (!s.by || handedAt <= s.by)
       : handedAt === null;
-    return { name: s.name, expect: s.expect, expectReason: s.reason ?? null, handedAt, reason, pass };
+    return { name: s.name, expect: s.expect, expectReason: s.reason ?? null, handedAt, reason, pass, knownMiss: s.knownMiss ?? null };
   });
 
   // 4. 速さ（通話中に生成モデルを待たないことを示す）
@@ -181,7 +181,13 @@ function main() {
       withoutConfirmation,
       singleSignalOnly: singleSignal
     },
-    scenarios: { n: scenarios.length, passed: scenarios.filter((s) => s.pass).length, detail: scenarios },
+    scenarios: {
+      n: scenarios.length,
+      passed: scenarios.filter((s) => s.pass).length,
+      knownMisses: scenarios.filter((s) => s.knownMiss).map((s) => ({ name: s.name, note: s.knownMiss, handedAt: s.handedAt, reason: s.reason })),
+      unexpectedFailures: scenarios.filter((s) => !s.pass && !s.knownMiss).map((s) => s.name),
+      detail: scenarios
+    },
     decisionMicroseconds: Number(perCallMicros.toFixed(1)),
     errors
   };
@@ -204,12 +210,14 @@ function main() {
     `  same policy, no confirmation    ${withoutConfirmation.recallPct}% reached a human, ${withoutConfirmation.falseEscalationPct}% ordinary calls pulled the shop in`,
     `  calls with a single signal only ${singleSignal.recallPct}% reached a human`,
     ``,
-    `scripted calls                    ${out.scenarios.passed}/${out.scenarios.n} passed`,
+    `scripted calls                    ${out.scenarios.passed}/${out.scenarios.n} passed, ${out.scenarios.knownMisses.length} known misses written down`,
     `decision time                     ${out.decisionMicroseconds} microseconds per utterance, no network call`
   ];
   console.log(lines.join("\n"));
   writeFileSync(join(ROOT, "results/handoff-eval.txt"), lines.join("\n") + "\n");
-  for (const s of scenarios.filter((x) => !x.pass)) console.log(`  FAIL ${s.name}: expected ${s.expect}/${s.expectReason}, got turn ${s.handedAt}/${s.reason}`);
+  for (const s of scenarios.filter((x) => !x.pass)) {
+    console.log(`  ${s.knownMiss ? "known miss" : "FAIL"}  ${s.name}: expected ${s.expect}/${s.expectReason}, got turn ${s.handedAt}/${s.reason || "none"}`);
+  }
 }
 
 function median(xs) {

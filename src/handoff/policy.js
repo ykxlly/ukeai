@@ -46,8 +46,6 @@ export const HARD_RULES = [
       /overcharged/,
       /(施術|マッサージ|揉ま|押さ)(れた|れて)?(あと|後)?.{0,8}(痛く|腫れ|あざ|悪化|ひどく)/,
       /(worse|bruise|rash|dizzy) (since|after|ever since)/,
-      /返金(して|してほしい|を希望)/,
-      /refund/
     ]
   },
   {
@@ -201,7 +199,8 @@ function decision({ handover, reason, source, evidence, turn, predicted, repeats
     evidence,
     turn,
     repeats,
-    label: predicted.label,
+    // 渡さないときに理由の名前を出すと、店の記録に紛らわしい語が残る。
+    label: handover ? predicted.label : null,
     // 「店に渡した方がよさそう」の度合い。0 から 1。
     escalationScore: Number(predicted.confidence.toFixed(4))
   };

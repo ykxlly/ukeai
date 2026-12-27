@@ -1,3 +1,13 @@
+# ukeai — an AI phone receptionist that hands the call to a person before it goes wrong
+
+ukeai answers a small shop's phone, takes bookings against the shop's Google Calendar, and
+hands the call to a human the moment it stops being a booking. Two things are kept away from
+the language model: **who gets the call**, decided by rules plus a small trained classifier in
+`src/handoff/`, and **what may be promised**, checked against the record before the agent says
+it. Held out: 75% of the calls that need a person reach one, while 10% of ordinary calls pull
+the shop in; one decision takes 36 microseconds and no network call.
+Run `npm run demo:handoff` to watch one call, or `npm run eval:handoff` for the numbers.
+
 # ukeai — AI電話受付
 
 既存の電話番号にかかってくる電話を、AIが自然会話で受付するMVPです。
@@ -934,16 +944,30 @@ Reproduce with `npm run train:handoff && npm run tune:handoff && npm run eval:ha
 | **Call reaches a person when it should** | **75%** |
 | **Ordinary call that pulls the shop in** | **10%** |
 | Same policy without the second signal | 93% reached, 38.3% ordinary calls pulled in |
-| Scripted calls passing | 12/12 |
+| Scripted calls passing | 22/24, with 2 known misses written down |
 | Time to decide one utterance | 36 microseconds, no network call |
 
 Per utterance: emergency 95%, anger 85%, complaint 85%, a caller asking for a human 80%,
 out-of-scope questions 65%.
 
-The row that matters is the pair in bold. A single sentence is easy to judge; a call is not,
-because an ordinary call gives five or six chances to get it wrong, and those chances add up.
-Waiting for a second signal is what keeps that from happening, and it costs recall: the line
-below the bold pair is the same code without it.
+### One call it still gets wrong
+
+```
+caller: I'd like Thursday at two                 score 0.00   keep going
+caller: No, Thursday                             score 0.04   keep going
+caller: Why is this so difficult for you         score 0.04   keep going
+caller: I'm sick and tired of this phone thing   score 0.97   still keep going
+→ the call is never handed over
+```
+
+The last turn is as clear as it gets, and the policy still sits on it, because the rule asks
+for two turns in a row above the line and the turn before it was calm. That rule is what holds
+ordinary calls to 10%; letting a single turn above 0.95 fire on its own was measured during
+tuning and gives 76.8% of calls reaching a person instead of 66.8%, at 23.8% of ordinary calls
+pulling the shop in. At that price it is off. The same conversation in Japanese is handed over,
+because the quieter turns there score 0.71 and 0.99 rather than 0.04 and 0.97, so the two-in-a-row
+rule is satisfied. Both failing calls are in `test/scenarios.js`, marked as known misses, so they
+stay in sight.
 
 ## What is honest about these numbers
 
@@ -955,6 +979,24 @@ below the bold pair is the same code without it.
   (`src/live/twilio-bridge.js`) and covered by tests, but it has never run on a real call.
 - In the audio path the promise guard corrects the agent on the next turn; it cannot unsay
   audio that already played.
+
+## What the shop gets afterwards
+
+Every decision is stored with the call, so the shop can see why its phone rang.
+`npm run demo:handoff -- --save` writes `results/sample-call-log.json`:
+
+```json
+{ "speaker": "caller",
+  "text": "こちらに通ってから悪化してるんですけど、どうなってるんですか",
+  "escalate": true, "action": "transfer", "reason": "anger",
+  "source": "model_confirmed", "escalationScore": 0.89,
+  "evidence": "こちらに通ってから悪化してるんですけど、どうなってるんですか",
+  "turn": 3 }
+```
+
+`source` says what made the call: `rule` for the fixed patterns, `model_confirmed` for a score
+over the line twice in a row, `repeat` for a caller going in circles. `evidence` is the
+caller's own sentence, never a paraphrase.
 
 ## Try it
 

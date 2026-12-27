@@ -17,5 +17,5 @@ whole calls (160: 100 that need the shop, 60 ordinary)
   same policy, no confirmation    93% reached a human, 38.3% ordinary calls pulled the shop in
   calls with a single signal only 52% reached a human
 
-scripted calls                    12/12 passed
-decision time                     36 microseconds per utterance, no network call
+scripted calls                    22/24 passed, 2 known misses written down
+decision time                     39.4 microseconds per utterance, no network call

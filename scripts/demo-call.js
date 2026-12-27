@@ -1,8 +1,15 @@
 // 1本の通話を再生して、発話ごとの判定を表示する。電話もAPIキーも要らない。
 //   npm run demo:handoff
 // 筋書きは創作で、実在の通話ではない。
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createCallHandoff } from "../src/handoff/index.js";
 import { checkPromise } from "../src/handoff/promise-guard.js";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+// --save で、店が通話記録として見るものを results/sample-call-log.json に書く。
+const SAVE = process.argv.includes("--save");
 
 // [だれが, 何と言ったか, そのとき手元にある記録]
 const CALL = [
@@ -20,6 +27,7 @@ const pad = (s, n) => s.padEnd(n);
 
 function main() {
   const handoff = createCallHandoff();
+  const log = [];
   console.log(RULER);
   console.log("ukeai — one call, replayed. The decision to involve a person is made by code.");
   console.log(RULER);
@@ -27,6 +35,7 @@ function main() {
   for (const [speaker, text, record] of CALL) {
     if (speaker === "caller") {
       const d = handoff.consider(text);
+      log.push({ speaker: "caller", text, ...d });
       console.log(`\n発信者  ${text}`);
       console.log(`        ${pad("escalation score", 18)} ${d.escalationScore.toFixed(2)}  (threshold 0.65)`);
       if (d.escalate) {
@@ -44,6 +53,7 @@ function main() {
     }
 
     const checked = checkPromise(text, record);
+    log.push({ speaker: "agent", text, promiseCheck: checked.ok ? "ok" : checked.kind, saidInstead: checked.ok ? null : checked.text });
     if (checked.ok) {
       console.log(`\nukeai   ${text}`);
     } else {
@@ -55,6 +65,15 @@ function main() {
   console.log(`\n${RULER}`);
   console.log("No sentence that promises something survives without a record behind it.");
   console.log(RULER);
+
+  if (SAVE) {
+    mkdirSync(join(ROOT, "results"), { recursive: true });
+    writeFileSync(join(ROOT, "results/sample-call-log.json"), JSON.stringify({
+      note: "What the shop sees after the call. Invented call, no real caller.",
+      turns: log
+    }, null, 1));
+    console.log("\nwrote results/sample-call-log.json");
+  }
 }
 
 main();

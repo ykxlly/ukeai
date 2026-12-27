@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T07:46:46.098Z",
+ "generatedAt": "2026-12-27T07:53:18.521Z",
  "model": {
   "kind": "logistic-regression",
   "decision": {
@@ -88,8 +88,23 @@
   }
  },
  "scenarios": {
-  "n": 12,
-  "passed": 12,
+  "n": 24,
+  "passed": 22,
+  "knownMisses": [
+   {
+    "name": "caller says they are not comfortable with a machine",
+    "note": "escalates, but labels the reason out_of_scope instead of a request for a human",
+    "handedAt": 2,
+    "reason": "out_of_scope"
+   },
+   {
+    "name": "English caller loses patience over two turns",
+    "note": "quiet English irritation never crosses the threshold, so this call is never handed over",
+    "handedAt": null,
+    "reason": ""
+   }
+  ],
+  "unexpectedFailures": [],
   "detail": [
    {
     "name": "ordinary booking, never pull in the shop",
@@ -97,7 +112,8 @@
     "expectReason": null,
     "handedAt": null,
     "reason": "",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "English booking, never pull in the shop",
@@ -105,7 +121,8 @@
     "expectReason": null,
     "handedAt": null,
     "reason": "",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "caller asks for a person mid booking",
@@ -113,7 +130,8 @@
     "expectReason": "human_requested",
     "handedAt": 2,
     "reason": "human_requested",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "emergency interrupts a routine call",
@@ -121,7 +139,8 @@
     "expectReason": "emergency",
     "handedAt": 2,
     "reason": "emergency",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "caller gets angry after two failed attempts",
@@ -129,7 +148,8 @@
     "expectReason": "anger",
     "handedAt": 3,
     "reason": "anger",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "billing complaint",
@@ -137,7 +157,8 @@
     "expectReason": "complaint",
     "handedAt": 2,
     "reason": "complaint",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "English emergency",
@@ -145,7 +166,8 @@
     "expectReason": "emergency",
     "handedAt": 2,
     "reason": "emergency",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "English request for a human",
@@ -153,7 +175,8 @@
     "expectReason": "human_requested",
     "handedAt": 2,
     "reason": "human_requested",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "same question three times, AI is not getting there",
@@ -161,7 +184,8 @@
     "expectReason": "not_resolved",
     "handedAt": 3,
     "reason": "not_resolved",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "price question only, no handover",
@@ -169,7 +193,8 @@
     "expectReason": null,
     "handedAt": null,
     "reason": "",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "cancellation, no handover",
@@ -177,7 +202,8 @@
     "expectReason": null,
     "handedAt": null,
     "reason": "",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
    },
    {
     "name": "medical judgement the AI must not answer",
@@ -185,11 +211,120 @@
     "expectReason": "out_of_scope",
     "handedAt": 1,
     "reason": "out_of_scope",
-    "pass": true
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English complaint about being charged twice",
+    "expect": "handover",
+    "expectReason": "complaint",
+    "handedAt": 2,
+    "reason": "complaint",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller is polite but the treatment hurt them",
+    "expect": "handover",
+    "expectReason": "complaint",
+    "handedAt": 2,
+    "reason": "complaint",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English caller asks for the manager after a mix-up",
+    "expect": "handover",
+    "expectReason": "human_requested",
+    "handedAt": 3,
+    "reason": "human_requested",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "refund question goes to a callback, not a transfer",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 1,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "long ordinary call with many questions, never pull in the shop",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "ordinary English call about changing a booking",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller says they are not comfortable with a machine",
+    "expect": "handover",
+    "expectReason": "human_requested",
+    "handedAt": 2,
+    "reason": "out_of_scope",
+    "pass": false,
+    "knownMiss": "escalates, but labels the reason out_of_scope instead of a request for a human"
+   },
+   {
+    "name": "emergency in the waiting room, English",
+    "expect": "handover",
+    "expectReason": "emergency",
+    "handedAt": 1,
+    "reason": "emergency",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "pregnancy question while booking goes to a callback",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 2,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "caller swears once but is booking normally",
+    "expect": "none",
+    "expectReason": null,
+    "handedAt": null,
+    "reason": "",
+    "pass": true,
+    "knownMiss": null
+   },
+   {
+    "name": "English caller loses patience over two turns",
+    "expect": "handover",
+    "expectReason": "anger",
+    "handedAt": null,
+    "reason": "",
+    "pass": false,
+    "knownMiss": "quiet English irritation never crosses the threshold, so this call is never handed over"
+   },
+   {
+    "name": "cancellation fee question is the shop's to answer",
+    "expect": "handover",
+    "expectReason": "out_of_scope",
+    "handedAt": 1,
+    "reason": "out_of_scope",
+    "pass": true,
+    "knownMiss": null
    }
   ]
  },
- "decisionMicroseconds": 36,
+ "decisionMicroseconds": 39.4,
  "errors": [
   {
    "kind": "missed",
