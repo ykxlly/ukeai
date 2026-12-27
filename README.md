@@ -862,3 +862,105 @@ MVPは以下を満たしたら完成とします。
 - 料金プラン管理
 - Stripe決済
 
+
+---
+
+# ForgeHacks December 2026 — what was added during the hackathon
+
+The reception pipeline above (Gemini Live, Dialogflow CX webhook, Firestore, Google Calendar)
+existed before the event and is the base. What follows was built during the hackathon week
+and lives in `src/handoff/`, `data/handoff/`, `scripts/*handoff*.js` and `test/handoff.test.js`.
+
+## The problem with an AI answering a shop's phone
+
+The AI is not the risk. The risk is the AI deciding. A generative model asked
+"should I transfer this call?" answers differently on the same sentence from one run to the
+next, and it will happily tell a caller "you're booked" before anything has been written down.
+For a shop, both are worse than a missed call.
+
+So the model keeps the part it is good at — understanding speech and writing a sentence —
+and two things are taken away from it:
+
+1. **Who gets the call.** A rule layer plus a small trained classifier decides, in code.
+2. **What may be promised.** A sentence that claims a booking, a callback or an open slot is
+   checked against the record before it stands.
+
+## 1. The handover decision
+
+`src/handoff/policy.js` is the only place a call is handed to a person.
+
+- **Rules fire first and fire once.** Emergencies, a caller asking for a human, and complaints
+  about money or being hurt transfer on the spot, whatever the model thinks. The pattern that
+  matched is kept as the evidence.
+- **Everything else is a number.** A two-class logistic regression gives one score: how much
+  this call looks like one a person should take. Above 0.65 twice in a row, the call transfers.
+- **A question the AI must not answer is not a transfer.** Medication, pregnancy, refunds:
+  the AI stops answering and takes a name and number, so the shop gets a note instead of a
+  ringing phone. One signal is enough for that, because it costs the shop less.
+- **Going in circles counts.** The same request three times hands the call over by itself.
+
+Every decision carries its reason, its source (rule, model, confirmed model, repetition),
+the score and the caller's own sentence, and all of it is saved with the call.
+
+## 2. The promise guard
+
+`src/handoff/promise-guard.js` reads what the agent is about to say. If the sentence claims a
+confirmed booking, a callback or an available slot and the record does not back it, the claim
+is blocked and a replacement sentence is supplied. `npm run demo:handoff` shows this happening.
+
+## How the models were trained
+
+- 440 utterances for training, 160 held out for the test, half Japanese and half English,
+  all written for this project. No real caller was recorded. `data/handoff/*.txt`.
+- Features are character 2- and 3-grams plus English word n-grams, so Japanese needs no tokenizer.
+- Two logistic regressions: one binary model that makes the decision (ordinary calls weighted
+  2.5× because pulling a shop into an ordinary call is the costlier mistake), and a six-class
+  model that only names the reason afterwards. Weights are checked in; nothing is trained at
+  call time and no network call is made to decide.
+- The threshold and the "confirm it twice" rule were chosen by 5-fold cross-validation on the
+  training set alone (`npm run tune:handoff`), under a product cap: at most 10% of ordinary
+  calls may reach the shop.
+
+## Results
+
+Held out: 160 utterances the models never saw, and 160 calls built from them.
+Reproduce with `npm run train:handoff && npm run tune:handoff && npm run eval:handoff`
+(`results/handoff-eval.json`, `results/handoff-eval.txt`).
+
+| | |
+| --- | --- |
+| Utterance reaches a person when it should | 82% |
+| Utterance reaches a person when it should not | 15% |
+| **Call reaches a person when it should** | **75%** |
+| **Ordinary call that pulls the shop in** | **10%** |
+| Same policy without the second signal | 93% reached, 38.3% ordinary calls pulled in |
+| Scripted calls passing | 12/12 |
+| Time to decide one utterance | 36 microseconds, no network call |
+
+Per utterance: emergency 95%, anger 85%, complaint 85%, a caller asking for a human 80%,
+out-of-scope questions 65%.
+
+The row that matters is the pair in bold. A single sentence is easy to judge; a call is not,
+because an ordinary call gives five or six chances to get it wrong, and those chances add up.
+Waiting for a second signal is what keeps that from happening, and it costs recall: the line
+below the bold pair is the same code without it.
+
+## What is honest about these numbers
+
+- The data is synthetic. It was written to be hard (an angry caller and a complaint look alike)
+  but it is not real traffic, and the split of call types is not a real shop's.
+- The test set was measured once before the thresholds were tuned, and the tuning itself used
+  only cross-validation on the training set. The numbers above are from the run after tuning.
+- No phone line is connected. The decision layer is wired into the live bridge
+  (`src/live/twilio-bridge.js`) and covered by tests, but it has never run on a real call.
+- In the audio path the promise guard corrects the agent on the next turn; it cannot unsay
+  audio that already played.
+
+## Try it
+
+```bash
+npm install
+npm test              # 34 tests
+npm run demo:handoff  # replay one call: scores, the decision, the blocked promise
+npm run eval:handoff  # the table above, from the held-out data
+```

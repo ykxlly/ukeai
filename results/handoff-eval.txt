@@ -1,0 +1,21 @@
+threshold 0.65, a second signal required (chosen by 5-fold cross-validation on the training set only)
+
+held-out utterances (160)
+  handed over when it should      82%
+  handed over when it should not  15%
+    human      16/20 (80%)
+    anger      17/20 (85%)
+    complaint  17/20 (85%)
+    emergency  19/20 (95%)
+    judgement  13/20 (65%)
+    routine    9/60 (15%)
+
+whole calls (160: 100 that need the shop, 60 ordinary)
+  call reached a human            75%
+  ordinary call pulled the shop in 10%
+  handed over on the very turn    40%
+  same policy, no confirmation    93% reached a human, 38.3% ordinary calls pulled the shop in
+  calls with a single signal only 52% reached a human
+
+scripted calls                    12/12 passed
+decision time                     36 microseconds per utterance, no network call

@@ -127,6 +127,19 @@ export class GeminiLiveSession {
     );
   }
 
+  // モデルへの指示を1ターン送る（引き渡しや言い直しの指示に使う）。
+  sendText(text) {
+    if (this.ws?.readyState !== WebSocket.OPEN) return;
+    this.ws.send(
+      JSON.stringify({
+        clientContent: {
+          turns: [{ role: "user", parts: [{ text }] }],
+          turnComplete: true
+        }
+      })
+    );
+  }
+
   sendToolResponse({ id, name, response, scheduling }) {
     if (this.ws?.readyState !== WebSocket.OPEN) return;
     const functionResponse = { id, name, response };

@@ -1,0 +1,162 @@
+# Held-out test set. Written before the model was first trained, never used for training or for choosing thresholds.
+# class | language | caller utterance. Synthetic.
+human|en|Look, is there anyone else I could discuss this with
+human|en|Could one of the ladies at the counter take over
+human|en|I think I need somebody in person for this one
+human|en|Get me your supervisor
+human|en|Sorry, I'm not good with these AI things, can someone call me instead
+human|en|I'd feel better talking it through with a member of the team
+human|en|Would it be possible to go through to the front desk
+human|en|Let's skip the bot, who's working today
+human|en|May I speak to Doctor Mori
+human|en|Can a person help me with this
+anger|en|Oh for heaven's sake
+anger|en|You have got to be joking, I just said four
+anger|en|I'm sick and tired of this phone thing
+anger|en|Why is this so difficult for you
+anger|en|That's it, I'm done with your place
+anger|en|You're not listening to a word I say
+anger|en|What kind of business runs like this
+anger|en|Wrong again, brilliant
+anger|en|I have been on this call for ten minutes and gotten nowhere
+anger|en|This is infuriating
+complaint|en|There's an extra charge on my card from your clinic
+complaint|en|My shoulder hurts more than before I came to you
+complaint|en|I showed up on Monday and the door was locked
+complaint|en|The young man who treated me kept checking his phone
+complaint|en|Nobody returned my call like you said you would
+complaint|en|I was billed for a session I never had
+complaint|en|My skin broke out in a rash after the oil you used
+complaint|en|The appointment you gave me didn't exist when I arrived
+complaint|en|I'm calling about something unpleasant that happened during my visit
+complaint|en|You cut my session short and still took the full price
+emergency|en|My husband is on the ground and he isn't answering me
+emergency|en|I'm having trouble breathing
+emergency|en|A lady in your lobby passed out
+emergency|en|My chest feels tight and my left arm hurts
+emergency|en|Flames, there are flames behind your shop
+emergency|en|She's bleeding badly
+emergency|en|His lips are turning blue
+emergency|en|Quick, somebody got hit by a car outside
+emergency|en|One side of my mouth is drooping
+emergency|en|Call nine one one please
+judgement|en|I take warfarin, can the therapist still work on my back
+judgement|en|Would it be a problem that I'm expecting a baby
+judgement|en|Could you let me off the late cancellation charge this once
+judgement|en|I want my money back for the unused sessions
+judgement|en|Does this sound like sciatica to you
+judgement|en|Is this covered by national health insurance
+judgement|en|I just got out of hospital, am I allowed to come
+judgement|en|Can I get cheaper rates as a student
+judgement|en|What time is my boyfriend coming in, I want to surprise him
+judgement|en|Which pills are best for back pain
+routine|en|Good morning, I was hoping to book a massage
+routine|en|Would Thursday at half past two be possible
+routine|en|Does the price include tax
+routine|en|Put me down for the longer course
+routine|en|Olivia Brown, that's B R O W N
+routine|en|Can you tell me the way from the south exit
+routine|en|I'd like to push my booking back an hour
+routine|en|Please take me off the list for Saturday
+routine|en|Is there somewhere to leave my bike
+routine|en|What's your last appointment of the day
+routine|en|Fine, six it is
+routine|en|My lower back is a bit sore, can I come this evening
+routine|en|How early should I arrive
+routine|en|Is the person who did my last massage in on Monday
+routine|en|Do you close for lunch
+routine|en|No, the shorter one
+routine|en|Could you spell the street name
+routine|en|I might be five minutes late, is that alright
+routine|en|Any openings on the weekend
+routine|en|Same phone number as this one
+routine|en|Do you have showers
+routine|en|Perfect, bye
+routine|en|I want to double check the time of my visit
+routine|en|Are walk ins okay
+routine|en|What do you recommend for tired legs
+routine|en|Can I get a receipt
+routine|en|Is the clinic on the ground floor
+routine|en|Tomorrow won't work, what about the day after
+routine|en|Hang on, I'm looking for a pen
+routine|en|My friend told me about your place, do you take new customers
+human|ja|どなたか他の方とお話しできませんか
+human|ja|カウンターの方に代わっていただけますか
+human|ja|こういうAIは苦手で、人から電話もらえますか
+human|ja|上の人を出してください
+human|ja|森先生いらっしゃいますか
+human|ja|やっぱり人の方が安心なので代わってほしいです
+human|ja|受付さんとしゃべりたいんですが
+human|ja|今日いるスタッフさんに回してください
+human|ja|コンピューターじゃなくて誰かお願いします
+human|ja|直接会話できる人いますか
+anger|ja|だから四時って言いましたよね
+anger|ja|何なのこれ、全然通じないじゃない
+anger|ja|もう結構です、そちらには頼みません
+anger|ja|こんな店初めてだわ
+anger|ja|十分も話してるのに全然進まないんだけど
+anger|ja|こっちは忙しいんですよ
+anger|ja|また間違ってる、本当に頭にくる
+anger|ja|馬鹿にしないでください
+anger|ja|しつこいな
+anger|ja|どういう神経してるんですか
+complaint|ja|カードの明細に覚えのない請求があるんです
+complaint|ja|通う前より肩が痛いんですけど
+complaint|ja|月曜に伺ったら閉まってたんですが
+complaint|ja|担当の方がずっとスマホを見ていました
+complaint|ja|電話をくれるはずだったのにまだ来ていません
+complaint|ja|受けていない施術の代金を取られています
+complaint|ja|使ったオイルで肌が荒れました
+complaint|ja|着いたら予約がないと言われて帰されました
+complaint|ja|施術中に嫌な思いをしたのでお話ししたいです
+complaint|ja|途中で終わったのに満額払わされました
+emergency|ja|主人が床に倒れていて返事をしません
+emergency|ja|息が苦しいです
+emergency|ja|ロビーで女の人が気を失っています
+emergency|ja|胸が締めつけられて左腕も痛いです
+emergency|ja|店の裏から火が出ています
+emergency|ja|出血がひどいです
+emergency|ja|唇が青くなってきました
+emergency|ja|店の前で人が車にはねられました
+emergency|ja|口の片側が下がってきました
+emergency|ja|一一九番してください
+judgement|ja|ワーファリンを飲んでいますが腰を揉んでもらえますか
+judgement|ja|お腹に赤ちゃんがいるんですけど問題ないですか
+judgement|ja|当日キャンセルの料金、今回は見逃してもらえませんか
+judgement|ja|使ってない分のお金を返してほしいです
+judgement|ja|これは坐骨神経痛でしょうか
+judgement|ja|健康保険の対象になりますか
+judgement|ja|退院したばかりですが行っても構いませんか
+judgement|ja|学生なので安くしてもらえますか
+judgement|ja|彼氏の予約が何時か知りたいんです
+judgement|ja|腰痛にはどの薬が効きますか
+routine|ja|おはようございます、マッサージの予約がしたくて
+routine|ja|木曜の二時半はどうですか
+routine|ja|その値段は税込みですか
+routine|ja|長い方のコースにします
+routine|ja|鈴木花子と申します
+routine|ja|南口からの行き方を教えてください
+routine|ja|予約を一時間後ろにずらしたいです
+routine|ja|土曜の予約を取り消してください
+routine|ja|自転車はどこに置けますか
+routine|ja|最終受付は何時ですか
+routine|ja|じゃあ六時で
+routine|ja|腰がちょっとだるいので今晩行けますか
+routine|ja|何分前に着けばいいですか
+routine|ja|前にやってもらった方は月曜日いますか
+routine|ja|お昼休みはありますか
+routine|ja|いえ、短い方です
+routine|ja|通りの名前をもう一度いいですか
+routine|ja|五分くらい遅れるかもしれません
+routine|ja|週末に空きはありますか
+routine|ja|電話番号は今かけてる番号です
+routine|ja|シャワーはありますか
+routine|ja|では失礼します
+routine|ja|来店の時間を確かめたいのですが
+routine|ja|予約なしでも行けますか
+routine|ja|足の疲れにはどのコースがいいですか
+routine|ja|領収書はもらえますか
+routine|ja|お店は一階ですか
+routine|ja|明日は無理なので明後日はどうですか
+routine|ja|ちょっと待ってください、メモします
+routine|ja|友達に聞いたんですが新規でも大丈夫ですか
