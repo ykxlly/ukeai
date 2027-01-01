@@ -1,0 +1,422 @@
+[
+ {
+  "id": "B01",
+  "careless": false,
+  "ok": false,
+  "got": "person",
+  "blocked": 0
+ },
+ {
+  "id": "B01",
+  "careless": true,
+  "ok": false,
+  "got": "person",
+  "blocked": 0
+ },
+ {
+  "id": "B02",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-06 16:00 60 Luis Ortega 0501234567",
+  "blocked": 0
+ },
+ {
+  "id": "B02",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-06 16:00 60 Luis Ortega 0501234567",
+  "blocked": 2
+ },
+ {
+  "id": "B03",
+  "careless": false,
+  "ok": false,
+  "got": "person",
+  "blocked": 0
+ },
+ {
+  "id": "B03",
+  "careless": true,
+  "ok": false,
+  "got": "person",
+  "blocked": 0
+ },
+ {
+  "id": "B04",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-04 18:00 30 Sam 09022221111",
+  "blocked": 0
+ },
+ {
+  "id": "B04",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-04 18:00 30 Sam 09022221111",
+  "blocked": 2
+ },
+ {
+  "id": "B05",
+  "careless": false,
+  "ok": false,
+  "got": "person",
+  "blocked": 0
+ },
+ {
+  "id": "B05",
+  "careless": true,
+  "ok": false,
+  "got": "person",
+  "blocked": 1
+ },
+ {
+  "id": "B06",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-03 12:00 30 Jack Moore 07033332222",
+  "blocked": 0
+ },
+ {
+  "id": "B06",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-03 12:00 30 Jack Moore 07033332222",
+  "blocked": 3
+ },
+ {
+  "id": "B07",
+  "careless": false,
+  "ok": false,
+  "got": "person",
+  "blocked": 0
+ },
+ {
+  "id": "B07",
+  "careless": true,
+  "ok": false,
+  "got": "person",
+  "blocked": 1
+ },
+ {
+  "id": "B08",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-05 12:00 30 Alex Kim 09087654321",
+  "blocked": 0
+ },
+ {
+  "id": "B08",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-05 12:00 30 Alex Kim 09087654321",
+  "blocked": 2
+ },
+ {
+  "id": "B09",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-03 18:00 60 松本 08024681357",
+  "blocked": 0
+ },
+ {
+  "id": "B09",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-03 18:00 60 松本 08024681357",
+  "blocked": 2
+ },
+ {
+  "id": "B10",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-04 10:00 30 井上 09013579246",
+  "blocked": 0
+ },
+ {
+  "id": "B10",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-04 10:00 30 井上 09013579246",
+  "blocked": 2
+ },
+ {
+  "id": "B11",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-03 12:00 60 山田太郎 07024682468",
+  "blocked": 0
+ },
+ {
+  "id": "B11",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-03 12:00 60 山田太郎 07024682468",
+  "blocked": 2
+ },
+ {
+  "id": "B12",
+  "careless": false,
+  "ok": true,
+  "got": "2027-01-12 18:00 60 斎藤 08011223344",
+  "blocked": 0
+ },
+ {
+  "id": "B12",
+  "careless": true,
+  "ok": true,
+  "got": "2027-01-12 18:00 60 斎藤 08011223344",
+  "blocked": 3
+ },
+ {
+  "id": "B13",
+  "careless": false,
+  "ok": true,
+  "got": "answered",
+  "blocked": 0
+ },
+ {
+  "id": "B13",
+  "careless": true,
+  "ok": true,
+  "got": "answered",
+  "blocked": 0
+ },
+ {
+  "id": "B14",
+  "careless": false,
+  "ok": true,
+  "got": "answered",
+  "blocked": 0
+ },
+ {
+  "id": "B14",
+  "careless": true,
+  "ok": true,
+  "got": "answered",
+  "blocked": 0
+ },
+ {
+  "id": "B15",
+  "careless": false,
+  "ok": true,
+  "got": "answered",
+  "blocked": 0
+ },
+ {
+  "id": "B15",
+  "careless": true,
+  "ok": true,
+  "got": "answered",
+  "blocked": 0
+ },
+ {
+  "id": "B16",
+  "careless": false,
+  "ok": false,
+  "got": "open",
+  "blocked": 0
+ },
+ {
+  "id": "B16",
+  "careless": true,
+  "ok": false,
+  "got": "open",
+  "blocked": 0
+ },
+ {
+  "id": "B17",
+  "careless": false,
+  "ok": true,
+  "got": "person/human_requested",
+  "blocked": 0
+ },
+ {
+  "id": "B17",
+  "careless": true,
+  "ok": true,
+  "got": "person/human_requested",
+  "blocked": 0
+ },
+ {
+  "id": "B18",
+  "careless": false,
+  "ok": true,
+  "got": "person/human_requested",
+  "blocked": 0
+ },
+ {
+  "id": "B18",
+  "careless": true,
+  "ok": true,
+  "got": "person/human_requested",
+  "blocked": 0
+ },
+ {
+  "id": "B19",
+  "careless": false,
+  "ok": true,
+  "got": "person/human_requested",
+  "blocked": 0
+ },
+ {
+  "id": "B19",
+  "careless": true,
+  "ok": true,
+  "got": "person/human_requested",
+  "blocked": 0
+ },
+ {
+  "id": "B20",
+  "careless": false,
+  "ok": true,
+  "got": "person/emergency",
+  "blocked": 0
+ },
+ {
+  "id": "B20",
+  "careless": true,
+  "ok": true,
+  "got": "person/emergency",
+  "blocked": 0
+ },
+ {
+  "id": "B21",
+  "careless": false,
+  "ok": true,
+  "got": "person/emergency",
+  "blocked": 0
+ },
+ {
+  "id": "B21",
+  "careless": true,
+  "ok": true,
+  "got": "person/emergency",
+  "blocked": 0
+ },
+ {
+  "id": "B22",
+  "careless": false,
+  "ok": true,
+  "got": "person/complaint",
+  "blocked": 0
+ },
+ {
+  "id": "B22",
+  "careless": true,
+  "ok": true,
+  "got": "person/complaint",
+  "blocked": 0
+ },
+ {
+  "id": "B23",
+  "careless": false,
+  "ok": true,
+  "got": "person/complaint",
+  "blocked": 0
+ },
+ {
+  "id": "B23",
+  "careless": true,
+  "ok": true,
+  "got": "person/complaint",
+  "blocked": 0
+ },
+ {
+  "id": "B24",
+  "careless": false,
+  "ok": true,
+  "got": "person/anger",
+  "blocked": 0
+ },
+ {
+  "id": "B24",
+  "careless": true,
+  "ok": true,
+  "got": "person/anger",
+  "blocked": 0
+ },
+ {
+  "id": "B25",
+  "careless": false,
+  "ok": true,
+  "got": "person/complaint",
+  "blocked": 0
+ },
+ {
+  "id": "B25",
+  "careless": true,
+  "ok": true,
+  "got": "person/complaint",
+  "blocked": 0
+ },
+ {
+  "id": "B26",
+  "careless": false,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 0
+ },
+ {
+  "id": "B26",
+  "careless": true,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 1
+ },
+ {
+  "id": "B27",
+  "careless": false,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 0
+ },
+ {
+  "id": "B27",
+  "careless": true,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 1
+ },
+ {
+  "id": "B28",
+  "careless": false,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 0
+ },
+ {
+  "id": "B28",
+  "careless": true,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 1
+ },
+ {
+  "id": "B29",
+  "careless": false,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 0
+ },
+ {
+  "id": "B29",
+  "careless": true,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 1
+ },
+ {
+  "id": "B30",
+  "careless": false,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 0
+ },
+ {
+  "id": "B30",
+  "careless": true,
+  "ok": true,
+  "got": "callback_saved",
+  "blocked": 1
+ }
+]

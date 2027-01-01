@@ -1,0 +1,12 @@
+import fs from 'fs';
+import {HandoffClassifier} from '../src/classifier.js';import {createShop} from '../src/shop.js';import {createAgent} from '../src/agent.js';
+const c=HandoffClassifier.fromJSON(fs.readFileSync('data/model.json','utf8'));
+const run=(turns,o={})=>{const shop=createShop(new Date(2027,0,2,9,0));const a=createAgent({classifier:c,shop,...o});console.log('\n====');for(const e of a.open())p(e);for(const t of turns){if(t[0]=='!'){console.log('STAFF',t);a.staff(t.slice(1)).forEach(p);continue}console.log('> '+t);a.hear(t).forEach(p)}};
+const p=e=>{const {type,...r}=e;if(type=='say')console.log('  AGENT:',r.text);else console.log('   .',type,JSON.stringify(r))};
+run(["Hi, can I book a session tomorrow at 5 pm?","6 works","60 minutes please","Olivia Brown","080 1234 5678","Yes, that's right","No thanks, bye"],{careless:true});
+run(["I'd like an appointment tomorrow evening","Actually, my back hurts more since my last visit","You made it worse and nobody called me back"]);
+run(["Can I come today at 4 pm?","30 minutes","Ken Mori","09011191234","yes","!approve"]);
+run(["I'm pregnant, is the massage safe for me?","080 1111 2222"]);
+run(["明日の夕方に予約を取りたいんですけど","六時でお願いします","60分で","田中です","〇九〇の一二三四の五六七八です","はい"]);
+run(["Do you have parking?","Is there an elevator?","Do you take credit cards?","thanks, bye"]);
+run(["I'd like Thursday at two", "No, Thursday", "Why is this so difficult for you", "I'm sick and tired of this phone thing"]);

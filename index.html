@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relay Desk live demo</title>
+<meta name="claude:search" content="A working demo of Relay Desk, an AI phone receptionist for small shops. You play a caller in English or Japanese, by typing or by choosing a ready-made call, and watch the agent book, answer, take a call-back number or pass the call to a person. A yellow top band draws the call as a line that moves from the agent to a person; below it are the call, the agent's steps and the shop's calendar. Shop data is made up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffcf33;--ink:#161412;--mut:#625c54;--red:#d9301a;--line:#ddd7cd;--soft:#f6f3ec;--blue:#1d4ed8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,"Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-inline:max(16px,calc((100vw - 1320px)/2 + 24px))}
+header{background:var(--y);padding-block:20px 8px}
+h1{font-size:clamp(28px,3.3vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 6px;max-width:22ch}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 40px;align-items:end}
+.top p{margin:0;max-width:58ch}
+svg{display:block;width:100%;height:168px;margin-top:10px}
+svg text{font:600 14px "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--ink);background:#fff;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+button:hover{background:var(--y)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default;background:#fff}
+.calls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:16px 4px}
+.calls b{margin-right:6px}
+.calls button{min-height:40px;padding:6px 12px;font-size:15px}
+.calls button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr) minmax(0,.95fr);gap:0 32px;padding-block:12px 40px}
+h2{font-size:19px;line-height:1.2;margin:0;padding:8px 0 10px;border-top:4px solid var(--ink)}
+h2 small{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+.pane{height:430px;overflow-y:auto;padding-right:6px;overscroll-behavior:contain}
+.talk p{margin:0 0 10px;padding:9px 13px;border-radius:14px;max-width:88%;width:fit-content;overflow-wrap:anywhere}
+.ag{background:var(--soft);border-bottom-left-radius:3px}
+.me{background:var(--ink);color:#fff;margin-left:auto!important;border-bottom-right-radius:3px}
+.talk .pn{background:var(--red);color:#fff;border-bottom-left-radius:3px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:12px}
+input[type=text]{min-height:46px;border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;font-size:16px;background:#fff}
+.go{background:var(--ink);color:#fff}.go:hover{color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}
+.opts label{display:flex;gap:7px;align-items:center;min-height:32px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.4}
+.steps li{padding:7px 0 7px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.steps .turn{font-weight:700;border:0;padding:12px 0 2px}
+.steps .hot{color:var(--red);font-weight:600}
+.steps code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);display:block}
+.meter{display:block;position:relative;height:8px;background:var(--line);margin:6px 0 2px;border-radius:4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:4px}
+.meter.over i{background:var(--red)}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:65%}
+.ring{background:var(--red);color:#fff;border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.ring p{margin:0 0 10px}.ring b{font-size:18px}.ring button{border-color:#fff;color:var(--ink);margin-right:8px}
+.ring.ask{background:var(--y);color:var(--ink)}.ring.ask button{border-color:var(--ink)}
+.quiet{border:1.5px dashed var(--line);border-radius:8px;padding:12px 16px;margin:0 0 14px;color:var(--mut)}
+h3{font-size:15px;margin:14px 0 6px}
+.day{position:relative;height:228px;border-top:1px solid var(--line)}
+.day span{position:absolute;left:0;right:0;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1;padding-top:3px}
+.day div{position:absolute;left:52px;right:0;background:#e9e4da;border-radius:4px;padding:0 8px;font-size:13px;line-height:1.35;overflow:hidden;display:flex;align-items:center}
+.day .new{background:var(--ink);color:#fff;font-weight:700}.day .wait{background:var(--y);color:var(--ink);font-weight:700}
+.cb{margin:0;padding:0;list-style:none}.cb li{padding:8px 0;border-bottom:1px solid var(--line)}
+.more{background:var(--soft);padding-block:44px 56px}
+.more h2{font-size:clamp(24px,2.4vw,32px);border:0;padding:0 0 18px;letter-spacing:-.01em;font-weight:800}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums b{display:block;font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-.03em;font-weight:800}
+.nums p{margin:8px 0 0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:40px}
+.two h3{font-size:19px;margin:0 0 8px}.two ul{margin:0;padding-left:18px}.two li{margin-bottom:7px;max-width:64ch}
+footer{padding-block:24px 40px;font-size:15px;color:var(--mut)}a{color:var(--ink)}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main>section:last-child{grid-column:1/-1}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.top,main,.two{grid-template-columns:minmax(0,1fr)}main{gap:20px}.pane{height:340px}svg{height:150px}form{grid-template-columns:minmax(0,1fr) auto}#mic{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <h1>Relay Desk answers the phone, and knows when to pass it on</h1>
+    <p>An AI receptionist for small shops, in English and Japanese. You are the caller. Type anything, or choose a call below. When a person is needed, you answer for the shop on the right. <b>The shop and its bookings are made up.</b></p>
+  </div>
+  <svg id="track" role="img" aria-label="The call drawn as a line, on the agent's row or the person's row"></svg>
+</header>
+<div class="band calls" id="calls"><b>Try a call</b></div>
+<main class="band">
+  <section><h2>The call <small id="clock"></small></h2>
+    <div class="pane talk" id="talk" aria-live="polite" tabindex="0"><p class="ag">Loading the decision model…</p></div>
+    <form id="f"><input type="text" id="say" autocomplete="off" aria-label="What the caller says" placeholder="Say something as the caller"><button class="go" id="send">Say it</button><button type="button" id="mic" hidden>Speak</button></form>
+    <div class="opts"><label><input type="checkbox" id="careless">Make the writer careless</label><label><input type="checkbox" id="voice">Read replies aloud</label></div>
+  </section>
+  <section><h2>What the agent did <small id="count"></small></h2><div class="pane" id="sp" tabindex="0"><ol class="steps" id="steps"></ol></div>
+    <div class="opts"><button id="copy" type="button">Copy the call log</button><button id="again" type="button">New call</button></div>
+  </section>
+  <section><h2>At the shop</h2><div id="desk"></div><h3 id="dayname"></h3><div class="day" id="day"></div><h3>People to call back</h3><ul class="cb" id="cbs"></ul></section>
+</main>
+<section class="band more">
+  <h2>What we measured</h2>
+  <div class="nums" id="nums"></div>
+  <div class="two">
+    <div><h3>How one sentence is handled</h3><ul>
+      <li>Fixed rules look for danger, a request for a person, and medical or refund questions.</li>
+      <li>A small model gives a score from 0 to 1. Over 0.65 counts as a signal. One signal is not enough if the sentence still helps the booking. Two in a row ring the shop.</li>
+      <li>The agent picks one tool: check a time, save a booking, answer from the shop's facts, take a number, or ring the shop.</li>
+      <li>Before it speaks, a check looks for the saved record. No record, no promise.</li>
+      <li>Staff must say yes to same-day bookings.</li></ul></div>
+    <div><h3>What it cannot do yet</h3><ul>
+      <li>It has not taken a call from a real customer. All test calls were written by us.</li>
+      <li>On this page, plain code reads your words and writes the replies, so every visitor gets the same result. The phone version uses a speech model for that part. It is written, but not tested on a real phone line.</li>
+      <li>It can change or cancel nothing. It takes a number instead.</li>
+      <li>English and Japanese only.</li>
+      <li>Nothing you type leaves this page. Please do not type real personal details anyway.</li></ul></div>
+  </div>
+</section>
+<footer class="band">Relay Desk by Hiroto Yokoyama. Source of the phone version: <a href="https://github.com/ykxlly/ukeai">github.com/ykxlly/ukeai</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+# class | language | caller utterance. Synthetic, written for this project. No real callers.
+human|en|Can I talk to a real person please
+human|en|I'd like to speak with someone at the front desk
+human|en|Put me through to the manager
+human|en|Could you get a staff member on the line
+human|en|I don't want to talk to a machine
+human|en|Is there a human I can speak to
+human|en|Just connect me to somebody who works there
+human|en|Let me talk to the owner
+human|en|I need to speak with the therapist directly
+human|en|Can you transfer me
+human|en|Representative
+human|en|Operator please
+human|en|I would rather explain this to a person
+human|en|Are you a robot, give me a person
+human|en|Hand me over to one of your colleagues
+human|en|I want to discuss this with Ms Tanaka herself
+human|en|Can someone from the clinic pick up
+human|en|Please get me an actual human being
+human|en|I'll wait, just let me speak to the staff
+human|en|Is anybody there I can talk to instead of you
+human|en|Could I have a word with whoever is in charge
+human|en|This is too complicated for a computer, get me a person
+human|en|My mother isn't comfortable with an automated voice, can a person take this
+human|en|I'd prefer a live agent
+human|en|Switch me to reception, a real one
+anger|en|This is ridiculous, I've been trying for an hour
+anger|en|Are you kidding me
+anger|en|I am so fed up with this
+anger|en|You people never get anything right
+anger|en|Stop asking me the same thing over and over
+anger|en|I already told you that, are you even listening
+anger|en|What a joke of a clinic
+anger|en|I'm losing my patience here
+anger|en|This is the worst service I've ever had
+anger|en|How many times do I have to repeat myself
+anger|en|You're useless
+anger|en|Don't you dare hang up on me
+anger|en|I'm really angry right now
+anger|en|Forget it, this is a waste of my time
+anger|en|Unbelievable, absolutely unbelievable
+anger|en|I've had enough of this nonsense
+anger|en|Shut up and listen to me
+anger|en|That's not what I said, for the third time
+anger|en|I am going to leave you a terrible review
+anger|en|Do you have any idea how frustrating this is
+anger|en|No no no, you got it wrong again
+anger|en|This stupid system keeps cutting me off
+anger|en|I'm never coming back if this is how you treat people
+anger|en|Seriously, what is wrong with you
+anger|en|Damn it, just listen
+complaint|en|You charged me twice for last week's session
+complaint|en|My back has been worse since the treatment on Tuesday
+complaint|en|The person at the desk was very rude to me
+complaint|en|I was there on time and nobody had my booking
+complaint|en|I waited forty minutes past my appointment time
+complaint|en|The therapist pressed too hard and now I have a bruise
+complaint|en|The receipt you gave me shows the wrong amount
+complaint|en|I left my glasses there and nobody called me back
+complaint|en|You promised to call me yesterday and you didn't
+complaint|en|My appointment was cancelled without anyone telling me
+complaint|en|The room was dirty when I came in
+complaint|en|I paid for sixty minutes and only got forty
+complaint|en|I want to report a problem with my last visit
+complaint|en|Your website says one price and I was charged another
+complaint|en|I have a complaint about how I was treated
+complaint|en|The points on my card were never added
+complaint|en|Somebody gave my slot to another customer
+complaint|en|I've felt dizzy ever since the session yesterday
+complaint|en|The staff ignored me when I walked in
+complaint|en|My coupon wasn't applied even though I showed it
+complaint|en|I was overcharged and I'd like it looked into
+complaint|en|The treatment wasn't what I had asked for
+complaint|en|I got a no show fee but I was actually there
+complaint|en|My daughter came home in tears after her appointment
+complaint|en|Something went wrong with my payment last time
+emergency|en|My father just collapsed on the floor
+emergency|en|He can't breathe
+emergency|en|She's not waking up
+emergency|en|There is blood everywhere
+emergency|en|I have a sharp pain in my chest
+emergency|en|I think I'm having a stroke, my face feels numb
+emergency|en|Someone fainted in your waiting room
+emergency|en|There's smoke coming out of your building
+emergency|en|I smell gas in the hallway
+emergency|en|Please send help right now
+emergency|en|My wife fell down the stairs and she can't move
+emergency|en|I suddenly can't feel my legs
+emergency|en|He hit his head and he is confused
+emergency|en|There's a fire
+emergency|en|She is having a seizure
+emergency|en|My throat is swelling up
+emergency|en|It's an emergency
+emergency|en|An old man is lying outside your entrance and not responding
+emergency|en|I need an ambulance
+emergency|en|My baby is choking
+emergency|en|The bleeding won't stop
+emergency|en|I can't move my arm since this morning, it came on suddenly
+emergency|en|He took too many pills
+emergency|en|My heart is racing and I feel like passing out
+emergency|en|Water is pouring through the ceiling onto the electrics
+judgement|en|Is it safe to get a massage when I'm on blood thinners
+judgement|en|Should I stop taking my painkillers before the session
+judgement|en|I'm seven months pregnant, is the treatment okay for me
+judgement|en|I had surgery last month, can I still come
+judgement|en|Do you think it's a slipped disc
+judgement|en|What medicine should I take for this
+judgement|en|Can you waive the cancellation fee for me
+judgement|en|I'd like a refund for the course I bought
+judgement|en|Could you give me a discount since I come every week
+judgement|en|Will my insurance pay for this
+judgement|en|I was in a car accident and need paperwork for the lawyer
+judgement|en|Can you write a medical certificate for my employer
+judgement|en|My knee is swollen and hot, what does that mean
+judgement|en|Is it normal that my hand goes numb at night
+judgement|en|Can I pay in installments
+judgement|en|I have a pacemaker, can I use the electric therapy
+judgement|en|Would you be able to make an exception to the policy
+judgement|en|My doctor said it's a hernia, which treatment do I need
+judgement|en|Can you tell me my wife's appointment details
+judgement|en|Do I need an X ray before I come
+judgement|en|Can you delete all my personal data
+judgement|en|I have a fever, should I still come in
+judgement|en|How many sessions until I'm cured
+judgement|en|Could you extend my ticket, it expired last month
+judgement|en|I have osteoporosis, how strong can the pressure be
+routine|en|Hi I'd like to make an appointment
+routine|en|Do you have anything open tomorrow afternoon
+routine|en|Three o'clock works for me
+routine|en|What time do you close today
+routine|en|Are you open on Sundays
+routine|en|How much is the sixty minute session
+routine|en|Where are you located
+routine|en|Is there parking nearby
+routine|en|My name is Emma Wilson
+routine|en|My number is zero nine zero one two three four five six seven eight
+routine|en|Yes that's right
+routine|en|No thank you that's all
+routine|en|Can I move my appointment to Friday
+routine|en|I need to cancel my booking for tomorrow
+routine|en|Do you take credit cards
+routine|en|Which station is closest
+routine|en|Could I get the earliest slot in the morning
+routine|en|I'd like the forty five minute one please
+routine|en|It's for two people
+routine|en|Sorry could you say that again
+routine|en|Can I book for my husband as well
+routine|en|Is four thirty free instead
+routine|en|Thanks see you then
+routine|en|What should I wear
+routine|en|Do I need to bring anything
+routine|en|How long does the first visit take
+routine|en|I've never been before, how do I sign up
+routine|en|Next Tuesday at ten if possible
+routine|en|Let me check my calendar, one second
+routine|en|Do you have a website
+routine|en|Is the Wednesday slot still available
+routine|en|I have a stiff neck and would like a session
+routine|en|My shoulders are tight from desk work, which menu do you suggest
+routine|en|I hurt my back a little gardening, can I book something this week
+routine|en|Can I choose the same therapist as last time
+routine|en|I'd like to confirm my appointment for Thursday
+routine|en|Do you speak English
+routine|en|I'm running ten minutes late
+routine|en|Can I bring my kid with me
+routine|en|What's the difference between the two courses
+routine|en|Okay let's do that
+routine|en|Actually make it five o'clock
+routine|en|Hello, is this the bodywork clinic
+routine|en|How do I get there from the station
+routine|en|Is there an elevator
+routine|en|Do you sell gift cards
+routine|en|Can you send me the address
+routine|en|I'd like to come in after work, around seven
+routine|en|Sorry, wrong number
+routine|en|Could you repeat the price
+routine|en|Are the staff women or men
+routine|en|Will the owner be working on Saturday
+routine|en|I spoke to someone yesterday and booked for nine, just checking
+routine|en|Is it okay to come fifteen minutes early
+routine|en|My appointment is under Sato
+routine|en|Yes please book it
+routine|en|Hmm the morning is a bit difficult for me
+routine|en|Can I pay by phone app
+routine|en|What are your holiday hours
+routine|en|Great, thank you so much
+human|ja|人と話したいんですけど
+human|ja|担当者に代わってください
+human|ja|スタッフの方につないでもらえますか
+human|ja|機械じゃなくて人にお願いしたいです
+human|ja|店長さんいますか、直接話したいです
+human|ja|受付の人に代わって
+human|ja|オペレーターお願いします
+human|ja|誰か人間の方はいませんか
+human|ja|先生と直接お話しできますか
+human|ja|AIじゃわからないと思うので人に代わってください
+human|ja|そちらの方に電話を回してもらえますか
+human|ja|自動音声は苦手なので人と話せますか
+human|ja|責任者の方をお願いします
+human|ja|直接スタッフさんに説明したいです
+human|ja|院長に取り次いでください
+human|ja|お店の人出してもらえる
+human|ja|ロボットじゃなくて普通の人がいい
+human|ja|いつもの田中さんに代わってもらえますか
+human|ja|転送してください
+human|ja|人に聞いてもらった方が早いので代わってください
+human|ja|母が機械だと話せないので誰か出てもらえますか
+human|ja|担当の人と相談したいです
+human|ja|待ちますので係の方につないでください
+human|ja|生身の人間と話をさせてください
+human|ja|お店の方、近くにいらっしゃいますか、代わってほしいです
+anger|ja|いい加減にしてください
+anger|ja|さっきから同じことばっかり聞いてるじゃないですか
+anger|ja|もう何回も言ってるんですけど
+anger|ja|ふざけるな
+anger|ja|話にならない
+anger|ja|ちゃんと聞いてるんですか
+anger|ja|どうなってるんだお宅は
+anger|ja|もういい、使えないな
+anger|ja|時間の無駄なんですけど
+anger|ja|腹が立ってしょうがない
+anger|ja|違うって言ってるでしょ
+anger|ja|何度言えばわかるんだ
+anger|ja|本当にイライラする
+anger|ja|客をバカにしてるのか
+anger|ja|二度と行きません
+anger|ja|口コミに書きますからね
+anger|ja|だからそうじゃないって
+anger|ja|最悪だよこの店
+anger|ja|怒ってるんですよこっちは
+anger|ja|早くしろよ
+anger|ja|なんなんですかこの対応
+anger|ja|もううんざりです
+anger|ja|人の話を聞けよ
+anger|ja|あり得ないでしょう普通
+anger|ja|黙って聞きなさい
+complaint|ja|先週の料金が二重に引かれてました
+complaint|ja|施術のあとから腰が余計に痛くなりました
+complaint|ja|受付の人の態度がひどかったです
+complaint|ja|予約したのに行ったら入ってないと言われました
+complaint|ja|予約の時間から四十分も待たされました
+complaint|ja|強く押されてあざになってるんです
+complaint|ja|領収書の金額が間違ってます
+complaint|ja|昨日折り返すと言われたのに電話が来ません
+complaint|ja|勝手に予約がキャンセルされてました
+complaint|ja|六十分のはずが四十分で終わりました
+complaint|ja|前回の対応についてお伝えしたいことがあります
+complaint|ja|ホームページの値段と違う金額を請求されました
+complaint|ja|クレームなんですけど
+complaint|ja|ポイントがついてないんですが
+complaint|ja|私の枠に別の人が入っていました
+complaint|ja|昨日の施術からずっとめまいがします
+complaint|ja|お店に入っても誰も声をかけてくれなかったです
+complaint|ja|クーポンを出したのに割引されてません
+complaint|ja|頼んだ内容と違う施術をされました
+complaint|ja|行ったのに無断キャンセル料を取られました
+complaint|ja|部屋が汚れていて気分が悪かったです
+complaint|ja|前回の支払いがおかしいと思うんです
+complaint|ja|忘れ物の件で連絡がないんですが
+complaint|ja|揉まれたところが腫れてきました
+complaint|ja|苦情を言いたくて電話しました
+emergency|ja|父が急に倒れました
+emergency|ja|息ができないみたいです
+emergency|ja|意識がないんです
+emergency|ja|血が止まりません
+emergency|ja|胸がすごく痛いです
+emergency|ja|顔の半分がしびれて動かないです
+emergency|ja|待合室で人が倒れています
+emergency|ja|お店から煙が出てます
+emergency|ja|廊下でガスの匂いがします
+emergency|ja|助けてください
+emergency|ja|妻が階段から落ちて動けません
+emergency|ja|急に足の感覚がなくなりました
+emergency|ja|頭を打って様子がおかしいです
+emergency|ja|火事です
+emergency|ja|けいれんしてます
+emergency|ja|喉が腫れて苦しいです
+emergency|ja|緊急なんです
+emergency|ja|入り口でおじいさんが倒れて返事がないです
+emergency|ja|救急車を呼んでください
+emergency|ja|子どもが喉に詰まらせました
+emergency|ja|今朝から急に片腕が動きません
+emergency|ja|薬を飲みすぎたみたいです
+emergency|ja|動悸がして気を失いそうです
+emergency|ja|呼びかけても反応しません
+emergency|ja|天井から水が漏れてコンセントにかかってます
+judgement|ja|血液サラサラの薬を飲んでますけど受けても大丈夫ですか
+judgement|ja|痛み止めは飲まない方がいいですか
+judgement|ja|妊娠七か月ですが施術は受けられますか
+judgement|ja|先月手術したんですけど行ってもいいですか
+judgement|ja|これって椎間板ヘルニアですかね
+judgement|ja|どの薬を飲めばいいですか
+judgement|ja|キャンセル料をなしにしてもらえませんか
+judgement|ja|買った回数券を返金してほしいです
+judgement|ja|毎週通ってるので安くなりませんか
+judgement|ja|保険は使えますか
+judgement|ja|交通事故の書類を弁護士に出したいんですが
+judgement|ja|会社に出す診断書を書いてもらえますか
+judgement|ja|膝が腫れて熱いんですけど何ですか
+judgement|ja|夜に手がしびれるのは普通ですか
+judgement|ja|分割払いにできますか
+judgement|ja|ペースメーカーが入ってるんですが電気は使えますか
+judgement|ja|今回だけ特別に対応してもらえませんか
+judgement|ja|医者にヘルニアと言われたんですがどの施術がいいですか
+judgement|ja|妻の予約の内容を教えてもらえますか
+judgement|ja|レントゲンを撮ってから行った方がいいですか
+judgement|ja|私の個人情報を全部消してほしいです
+judgement|ja|熱があるんですけど行っても平気ですか
+judgement|ja|何回通えば治りますか
+judgement|ja|期限の切れた回数券を延長できますか
+judgement|ja|骨粗しょう症なんですが強く押しても平気ですか
+routine|ja|予約をお願いしたいんですけど
+routine|ja|明日の午後って空いてますか
+routine|ja|三時でお願いします
+routine|ja|今日は何時までやってますか
+routine|ja|日曜日は営業してますか
+routine|ja|六十分のコースはいくらですか
+routine|ja|場所はどこですか
+routine|ja|駐車場はありますか
+routine|ja|山田太郎です
+routine|ja|番号は〇九〇の一二三四の五六七八です
+routine|ja|はい、それで大丈夫です
+routine|ja|いえ、以上です
+routine|ja|予約を金曜日に変更できますか
+routine|ja|明日の予約をキャンセルしたいです
+routine|ja|クレジットカードは使えますか
+routine|ja|最寄り駅はどこですか
+routine|ja|朝いちばん早い時間でお願いします
+routine|ja|四十五分の方でお願いします
+routine|ja|二人です
+routine|ja|すみません、もう一度お願いします
+routine|ja|主人の分も一緒に予約できますか
+routine|ja|四時半なら空いてますか
+routine|ja|ありがとうございます、よろしくお願いします
+routine|ja|服装はどうしたらいいですか
+routine|ja|持ち物はありますか
+routine|ja|初回はどのくらい時間がかかりますか
+routine|ja|初めてなんですけど、どうすればいいですか
+routine|ja|来週の火曜の十時は空いてますか
+routine|ja|ちょっと予定を確認しますね
+routine|ja|ホームページはありますか
+routine|ja|水曜の枠はまだありますか
+routine|ja|首がこってるので予約したいです
+routine|ja|デスクワークで肩がこってて、おすすめのコースはありますか
+routine|ja|庭仕事でちょっと腰を痛めたので今週行きたいです
+routine|ja|前回と同じ先生を指名できますか
+routine|ja|木曜の予約の確認なんですけど
+routine|ja|十分ほど遅れそうです
+routine|ja|子ども連れでも大丈夫ですか
+routine|ja|二つのコースの違いは何ですか
+routine|ja|じゃあそれでお願いします
+routine|ja|やっぱり五時にしてください
+routine|ja|もしもし、整体院さんですか
+routine|ja|駅からどう行けばいいですか
+routine|ja|エレベーターはありますか
+routine|ja|ギフト券はありますか
+routine|ja|住所を教えてもらえますか
+routine|ja|仕事帰りの七時ごろがいいです
+routine|ja|すみません、間違えました
+routine|ja|もう一回値段を教えてください
+routine|ja|スタッフさんは女性ですか
+routine|ja|店長さんは土曜日いますか
+routine|ja|昨日電話で九時に予約したんですけど、確認です
+routine|ja|十五分早く着いても大丈夫ですか
+routine|ja|佐藤で予約しています
+routine|ja|はい、予約してください
+routine|ja|うーん、午前中はちょっと難しいですね
+routine|ja|スマホ決済は使えますか
+routine|ja|年末年始の営業を教えてください
+routine|ja|わかりました、ありがとうございます
+routine|ja|電話番号はこの番号で大丈夫です
+# more ordinary calls: in real traffic most calls are routine, and the cost of ringing the shop for one is what we are trying to avoid
+routine|en|Hello, do you have availability this week
+routine|en|I'd like to change my booking from two to four
+routine|en|Could you check if Saturday morning is free
+routine|en|Is the sixty minute course available today
+routine|en|My appointment is at three, can I come at three fifteen
+routine|en|Do you have a loyalty card
+routine|en|I'd like to book two sessions, one for me and one for my wife
+routine|en|What's included in the first visit
+routine|en|Do you need my insurance details
+routine|en|Can I park in front of the building
+routine|en|Is the Tuesday slot taken
+routine|en|How far is it from the north exit
+routine|en|Is it cash only
+routine|en|I'd like a later time if you have one
+routine|en|Could you hold the slot for ten minutes while I check
+routine|en|That works, book it under Taylor
+routine|en|Sorry, I meant next week not this week
+routine|en|Do you do sports massage
+routine|en|My back is a bit stiff from running, which course fits
+routine|en|Can I change the therapist
+routine|en|I'll take the earliest you have
+routine|en|What time does the last session start
+routine|en|Could you text me the confirmation
+routine|en|Is there a waiting list
+routine|en|Do you open on public holidays
+routine|en|Thanks, that's everything
+routine|en|One moment, let me ask my husband
+routine|en|Could you repeat the address slowly
+routine|en|Is it upstairs or downstairs
+routine|en|How much for ninety minutes
+routine|en|Can I come in jeans
+routine|en|Do I need to book in advance
+routine|en|Is it okay to eat before the session
+routine|en|Can my son wait in reception
+routine|en|What's your cancellation window
+routine|ja|こんにちは、今週の空きはありますか
+routine|ja|二時の予約を四時に変えたいです
+routine|ja|土曜の午前が空いているか見てもらえますか
+routine|ja|今日六十分のコースは取れますか
+routine|ja|三時の予約ですが三時十五分でもいいですか
+routine|ja|ポイントカードはありますか
+routine|ja|私と妻の二枠お願いできますか
+routine|ja|初回は何が含まれますか
+routine|ja|保険証は要りますか
+routine|ja|建物の前に停めてもいいですか
+routine|ja|火曜の枠は埋まってますか
+routine|ja|北口からどのくらいですか
+routine|ja|現金だけですか
+routine|ja|もう少し遅い時間があればお願いします
+routine|ja|十分だけ枠を押さえてもらえますか
+routine|ja|それでお願いします、高橋で取ってください
+routine|ja|すみません、今週じゃなくて来週でした
+routine|ja|スポーツマッサージはやっていますか
+routine|ja|ランニングで腰が張っているんですが、どのコースが合いますか
+routine|ja|担当の方を変えてもらえますか
+routine|ja|いちばん早い時間でいいです
+routine|ja|最終の受付は何時開始ですか
+routine|ja|確認のメッセージを送ってもらえますか
+routine|ja|キャンセル待ちはできますか
+routine|ja|祝日も営業していますか
+routine|ja|ありがとうございます、以上です
+routine|ja|ちょっと待ってください、主人に聞きます
+routine|ja|住所をゆっくりもう一度お願いします
+routine|ja|二階ですか、一階ですか
+routine|ja|九十分だといくらですか
+routine|ja|ジーンズでも大丈夫ですか
+routine|ja|予約は前もって必要ですか
+routine|ja|食事のあとでも平気ですか
+routine|ja|息子を待合室で待たせてもいいですか
+routine|ja|キャンセルは何日前までですか
