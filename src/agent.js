@@ -28,7 +28,8 @@ export function createAgent({ classifier, shop, threshold = 0.65, confirmTurns =
     try { const result = run(); emit("result", { name, result }); return result; }
     catch (e) { emit("result", { name, error: e.message }); return { error: e.message }; }
   };
-  const slotKey = () => (s.want.date && s.want.start != null ? `${s.want.date} ${hhmm(s.want.start)}` : null);
+  // the record must be for this day, this time and this length
+  const slotKey = () => (s.want.date && s.want.start != null ? `${s.want.date} ${hhmm(s.want.start)} ${svc(s.want.service || "30").min}` : null);
   const say = (text) => {
     const c = checkPromise(text, s.rec, { about: slotKey(), lang: s.lang });
     if (c.kind !== "none" || !c.ok) emit("promise", { ok: c.ok, kind: c.kind, blocked: c.blocked });

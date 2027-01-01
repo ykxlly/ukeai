@@ -10,7 +10,7 @@ for(const call of CALLS)for(const careless of [false,true]){
   for(const e of ev){if(e.type=='promise'&&!e.ok)blocked++;if(e.type!='say')continue;said++;const own=shop.bookings.filter(b=>!b.sample&&b.status=='confirmed');
    if(/you're booked|予約が確定しました/i.test(e.text)){booked++;if(!own.length)bad.push([call.id,e.text])}
    if(/will call you|折り返しお電話します/i.test(e.text)){cb++;if(!shop.callbacks.length)bad.push([call.id,e.text])}
-   if(/ is free|空いております/.test(e.text)){free++;const w=a.state.want;if(w.start!=null&&shop.check({date:w.date,start:w.start,min:30}).status!='available'&&!own.length&&!shop.bookings.some(b=>b.status=='waiting_for_staff'))bad.push([call.id,e.text])}
+   if(/ is free|空いております/.test(e.text)){free++;const w=a.state.want;if(w.start!=null&&shop.check({date:w.date,start:w.start,min:+(w.service||30)}).status!='available'&&!own.length&&!shop.bookings.some(b=>b.status=='waiting_for_staff'))bad.push([call.id,e.text])}
   }}
 }}
 console.log({sentences_spoken:said,booking_claims:booked,callback_claims:cb,free_claims:free,blocked,without_a_record:bad});

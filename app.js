@@ -72,7 +72,7 @@ function desk() {
     shop.bookings.filter((b) => b.date === d && b.status !== "declined").map((b) => `<div class="${b.sample ? "" : b.status === "confirmed" ? "new" : "wait"}" style="top:${(b.start - open) * px + 1}px;height:${Math.max(b.min * px - 2, 17)}px">${hhmm(b.start)} ${b.sample ? "sample booking" : `${esc(b.name)}, ${b.min} min`}</div>`).join("");
   $("cbs").innerHTML = shop.callbacks.map((c) => `<li><b>${esc(c.phone)}</b>${c.name ? ` ${esc(c.name)}` : ""}<br>${WHY[c.reason] || ""}</li>`).join("") || "<li>Nobody yet</li>";
   $("count").textContent = turn ? `${turn} ${turn === 1 ? "sentence" : "sentences"} heard` : "";
-  const off = s.mode === "person" || s.done; $("say").disabled = $("send").disabled = off;
+  const off = s.mode === "person" || s.done; $("say").disabled = $("send").disabled = $("mic").disabled = off;
   $("say").placeholder = off ? "The call is over. Start a new one" : "Say something as the caller";
 }
 function draw() {
